@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube 検索埋め込みプレイヤー</title>
+  <style>
+    /* 全体のデザイン */
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .search-box {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 560px;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+    }
+    .search-box button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #ff0000;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .search-box button:hover {
+      background-color: #cc0000;
+    }
+    /* 16:9のレスポンシブコンテナ */
+    .youtube-container {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      padding-top: 315px; /* 高さを固定、または比率保持 */
+      height: 0;
+    }
+    .youtube-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 検索フォーム -->
+  <div class="search-box">
+    <input type="text" id="keywordInput" value="太鼓の達人" placeholder="曲名やキーワードを入力">
+    <button onclick="searchAndEmbed()">検索再生</button>
+  </div>
+
+  <!-- 動画埋め込みエリア -->
+  <div class="youtube-container">
+    <iframe id="youtubePlayer" src="https://youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    function searchAndEmbed() {
+      // 入力されたキーワードを取得
+      const keyword = document.getElementById('keywordInput').value;
+      if (!keyword.trim()) return;
+
+      // YouTubeの検索埋め込みURLを生成 (自動再生・消音付き)
+      const targetUrl = `https://youtube.com{encodeURIComponent(keyword)}&autoplay=1&mute=1`;
+      
+      // iframeのsrcを書き換えて動画をロード
+      document.getElementById('youtubePlayer').src = targetUrl;
+    }
+
+    // Enterキーでも検索できるようにする
+    document.getElementById('keywordInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        searchAndEmbed();
+      }
+    });
+  </script>
+
+</body>
+</html>
